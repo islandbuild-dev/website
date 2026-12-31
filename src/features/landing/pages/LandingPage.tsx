@@ -1,6 +1,7 @@
 import copy from '../../../lib/content/copy.json';
 import type { Locale } from '../../../lib/content/types';
 import { Brand } from '../../../ui/Brand';
+import { useBookingDialog } from '../components/BookingDialog';
 import { ContactLink } from '../components/ContactLink';
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
@@ -20,13 +21,14 @@ function Intro({ section }: { section: SectionCopy }) {
 export function LandingPage({ lang }: { lang: Locale }) {
   const text = copy[lang];
   const { services, example, process, about, faq, contact } = text;
+  const { booking, bookingDialog } = useBookingDialog(text, lang);
 
   return (
     <>
       <a className="skip" id="skip" href="#services">{text.skip}</a>
       <Header lang={lang} text={text} />
       <main id="top">
-        <Hero text={text} />
+        <Hero text={text} booking={booking} />
 
         <div id="sections">
           <section className="section services" id="services">
@@ -122,8 +124,8 @@ export function LandingPage({ lang }: { lang: Locale }) {
             <div className="wrap closing-layout">
               <Intro section={contact} />
               <div className="contact-note">
-                <ContactLink text={text} />
-                <p>{contact.note}</p>
+                <ContactLink text={text} booking={booking} />
+                {!booking && <p>{contact.note}</p>}
               </div>
             </div>
           </section>
@@ -138,6 +140,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
           <small>© 2026 Island Build</small>
         </div>
       </footer>
+      {bookingDialog}
     </>
   );
 }

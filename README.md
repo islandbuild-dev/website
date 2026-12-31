@@ -31,7 +31,38 @@ the same landing page.
 
 The language menu and FAQ use native disclosures and work without JavaScript.
 The canvas honors reduced motion and suspends when it goes offscreen or the
-tab is hidden. Contact links open a localized email draft.
+tab is hidden.
+
+## Calendar booking
+
+Booking uses the existing Cloudflare Pages project and the Island Build Google
+Calendar. The site opens a localized email draft until the public
+`VITE_TURNSTILE_SITE_KEY` build variable is configured.
+
+1. In an Island Build Google Cloud project, enable Google Calendar API and
+   configure Google Auth Platform for an internal audience. Create a Desktop
+   OAuth client and download its JSON configuration outside this repository.
+2. From this workspace, run `bun scripts/authorize-booking.ts /path/to/client.json`.
+   Open the printed consent URL and approve access as `bryan@islandbuild.dev`.
+   The helper uses a temporary loopback callback and writes the resulting
+   credentials to the ignored, owner-only `.dev.vars.booking` file.
+3. In Cloudflare, create a D1 database, apply
+   `migrations/0001_booking_holds.sql`, and bind the database as `BOOKINGS` in
+   the Pages project's Functions settings.
+4. Create a Turnstile widget allowed on the site's hostnames. Add
+   `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, and
+   `TURNSTILE_SECRET_KEY` as encrypted Pages variables. Keep these values out of
+   client builds. Set the widget's public site key as
+   `VITE_TURNSTILE_SITE_KEY` for the preview build first.
+5. On the configured preview, verify the displayed times and book a test call
+   with an address you control. Confirm the invite and Meet link, cancel the test
+   event in Google Calendar, then enable the site key for production.
+
+The booking API offers weekdays 9 a.m.–5 p.m. Santo Domingo time. It checks the
+authorized account's primary calendar and accepts 15-minute bookings from 24
+hours to 14 days ahead. Availability and booking routes live in `functions/api/`.
+D1 stores slot holds and Google event IDs. Names and email addresses are sent to
+Google Calendar with the booking.
 
 ## Static production build
 
@@ -47,17 +78,18 @@ The published site needs only a static host.
 Canonical URLs default to `https://islandbuild.dev`. Set `SITE_ORIGIN` to a bare
 HTTPS origin at build time to override the domain in page metadata and the sitemap.
 
-### Cloudflare Pages settings
+### Production deployment
 
-| Setting | Value |
-| --- | --- |
-| Production branch | `main` |
-| Framework preset | None |
-| Root directory | Repository root |
-| Build command | `bun install --frozen-lockfile && bun run build` |
-| Build output directory | `dist/client` |
-| Build image | Version 3 |
-| Environment variables | `BUN_VERSION=1.4.4`, `SKIP_DEPENDENCY_INSTALL=1` |
+After an approved pull request merges into `main`, GitHub Actions runs
+`bun run verify` and uploads `dist/client/` and the Pages Functions to the
+`islandbuild` Direct Upload project. The GitHub `production` environment allows
+deployments from `main` and holds these settings:
+
+| Setting | Type | Value |
+| --- | --- | --- |
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | The account that owns the Pages project |
+| `VITE_TURNSTILE_SITE_KEY` | Variable | The public Turnstile site key for production |
+| `CLOUDFLARE_API_TOKEN` | Secret | An account token with Cloudflare Pages Edit access |
 
 The build updates the static Content Security Policy with hashes of the inline
 TanStack bootstrap scripts. `bun run verify` type-checks the project, checks the generated output,

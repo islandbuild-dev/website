@@ -61,13 +61,16 @@ test('two complete standalone static pages, localized SEO, mailto and route navi
       ),
       'Signal Flow retained',
     );
-    assert.equal(
-      (html.match(/mailto:bryan@islandbuild.dev\?subject=/g) || []).length,
-      2,
-    );
+    const bookingButtons = html.match(/aria-haspopup="dialog"/g) ?? [];
+    if (bookingButtons.length) {
+      assert.equal(bookingButtons.length, 2);
+      assert.match(html, /<dialog[^>]+aria-labelledby="booking-title"/);
+      assert.ok(!html.includes('<iframe'), 'load the booking form on request');
+    }
     const subjects = [
       ...html.matchAll(/mailto:bryan@islandbuild.dev\?subject=([^&"]+)/g),
     ].map((m) => decodeURIComponent(m[1]));
+    assert.equal(subjects.length, 2);
     assert.ok(
       subjects.every((s) =>
         s.includes(lang === 'es' ? 'Llamada' : '15-minute call'),
@@ -105,7 +108,8 @@ test('assets are local, hashed, CSP-compatible', () => {
     "default-src 'none'",
     "script-src 'self'",
     "style-src 'self'",
-    "connect-src 'none'",
+    "connect-src 'self'",
+    'frame-src https://challenges.cloudflare.com',
     "frame-ancestors 'none'",
     'immutable',
   ]) {
@@ -147,6 +151,7 @@ test('output has no server entrypoint or credentials; 404, sitemap, robots prese
     [
       '404.html',
       '_headers',
+      '_routes.json',
       'assets',
       'es',
       'index.html',
@@ -154,6 +159,11 @@ test('output has no server entrypoint or credentials; 404, sitemap, robots prese
       'sitemap.xml',
     ].sort(),
   );
+  assert.deepEqual(JSON.parse(get('_routes.json')), {
+    version: 1,
+    include: ['/api/availability', '/api/book'],
+    exclude: [],
+  });
   assert.deepEqual(readdirSync(new URL('es/', dist)), ['index.html']);
   assert.ok(get('404.html').includes('name="robots" content="noindex"'));
   assert.ok(get('robots.txt').includes(origin + '/sitemap.xml'));

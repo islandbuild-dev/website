@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import type { LandingCopy } from '../../../lib/content/types';
 import { useSignalFlow } from '../signal-flow/useSignalFlow';
-import { ContactLink } from './ContactLink';
+import { ContactLink, type BookingLink } from './ContactLink';
 
-export function Hero({ text }: { text: LandingCopy }) {
+export function Hero({ text, booking }: { text: LandingCopy; booking?: BookingLink }) {
   const { hero } = text;
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -23,7 +23,7 @@ export function Hero({ text }: { text: LandingCopy }) {
           </h1>
           <p>{hero.intro}</p>
           <div className="hero-buttons">
-            <ContactLink text={text} />
+            <ContactLink text={text} booking={booking} />
             <a className="secondary" href="#services">
               {hero.explore} <span aria-hidden="true">↓</span>
             </a>
