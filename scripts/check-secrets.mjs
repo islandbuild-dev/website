@@ -1,5 +1,5 @@
 // Local defense-in-depth heuristic. Does not print matched credential values.
-import { readdir, readFile } from 'node:fs/promises';
+import { readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -27,7 +27,7 @@ async function scan(dir) {
     if (!entry.isFile()) { findings.push(rel + ': unexpected nonregular entry'); continue; }
     if (rel === 'scripts/check-secrets.mjs') continue; // pattern definitions, not app data
     fileCount++;
-    const bytes = await readFile(path);
+    const bytes = Buffer.from(await Bun.file(path).arrayBuffer());
     if (bytes.includes(0)) { findings.push(rel + ': unexpected binary file'); continue; }
     const content = bytes.toString('utf8');
     for (const [label, regex] of patterns) if (regex.test(content)) findings.push(rel + ': ' + label);

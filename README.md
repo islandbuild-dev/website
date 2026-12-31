@@ -6,15 +6,14 @@ animation. This repository is private; no deployment is configured here.
 
 ## Development and production
 
-Requirements: Node.js 22+ and npm. There are no third-party dependencies.
+Requirements: Bun 1.4.4 or compatible newer version. There are no third-party dependencies. Bun 1.4.4 intentionally omits an empty lockfile for this dependency-free project; commit bun.lock if dependencies are introduced later.
 
 ```sh
-npm ci
-npm run build
-npm run verify
+bun run build
+bun run verify
 ```
 
-The build writes `dist/`. Verification builds, tests the HTML/output contract,
+The build and regression tests run exclusively with Bun (including its native test runner). There is no Node.js or npm requirement. The build writes `dist/`. Verification builds, tests the HTML/output contract,
 exercises the actual emitted JavaScript using DOM and Canvas mocks, and checks
 source and generated files for common secret patterns and sensitive filenames.
 
@@ -38,9 +37,13 @@ if a different canonical hostname is chosen.
 | Production branch | main |
 | Framework preset | None |
 | Root directory | Repository root |
-| Build command | `npm run build` |
+| Build command | `bun run build` |
 | Build output directory | `dist` |
-| Node.js | 22+ (pinned by .node-version) |
+| Build image | Version 3 |
+| Environment variable | `BUN_VERSION=1.4.4` |
+| Environment variable | `SKIP_DEPENDENCY_INSTALL=1` |
+
+Disable automatic dependency installation on Pages to avoid invoking another package manager. No install step is needed for this zero-dependency build.
 
 Deployable output is static HTML, CSS, JavaScript, favicon, XML/text and headers.
 English is `/`; Spanish is `/es/` (Pages serves directory index files).

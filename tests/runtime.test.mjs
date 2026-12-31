@@ -1,5 +1,5 @@
 import {readFileSync,readdirSync} from 'node:fs';
-import {test} from 'node:test';
+import {test} from 'bun:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const assetDir = new URL('../dist/assets/', import.meta.url);

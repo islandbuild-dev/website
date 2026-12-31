@@ -1,11 +1,9 @@
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 const dist = new URL('../dist/', import.meta.url);
 const get = name => readFileSync(new URL(name, dist), 'utf8');
-const origin = new URL(process.env.SITE_ORIGIN || 'https://islandbuild.dev').origin;
+const origin = new URL(Bun.env.SITE_ORIGIN || 'https://islandbuild.dev').origin;
 const meta = JSON.parse(readFileSync(new URL('../src/metadata.json', import.meta.url), 'utf8'));
 const assetNames = readdirSync(new URL('assets/', dist));
 
@@ -40,13 +38,16 @@ test('two complete standalone static pages, localized SEO, mailto and route navi
     assert.ok(html.includes(readFileSync(new URL('../src/pages/' + lang + '.html',import.meta.url),'utf8')));
   }
 });
-test('assets are local, hashed, CSP-compatible and executable', () => {
+test('assets are local, hashed, CSP-compatible and executable', async () => {
   assert.equal(assetNames.length,4);
   for(const name of assetNames){
     const bytes=readFileSync(new URL('assets/'+name,dist));
-    const digest=createHash('sha256').update(bytes).digest('hex').slice(0,16);
+    const digest=new Bun.CryptoHasher('sha256').update(bytes).digest('hex').slice(0,16);
     assert.ok(name.includes('.'+digest+'.'));
-    if(name.endsWith('.js')) execFileSync(process.execPath,['--check',new URL('assets/'+name,dist).pathname]);
+    if(name.endsWith('.js')) {
+      const result = await Bun.build({entrypoints:[new URL('assets/'+name,dist).pathname],target:'browser',write:false});
+      assert.ok(result.success, 'Bun compilation: ' + name);
+    }
     if(name.endsWith('.css')) assert.ok(!/@import\b|url\(\s*["']?https?:/i.test(bytes.toString()));
   }
   const headers=get('_headers');
@@ -63,4 +64,11 @@ test('output has no server entrypoint or credentials; 404, sitemap, robots prese
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  assert.equal(Object.keys(pkg.dependencies||{}).length,0);
  assert.equal(Object.keys(pkg.devDependencies||{}).length,0);
+ assert.match(pkg.packageManager,/^bun@/);
+ assert.equal(pkg.engines.node,undefined);
+ assert.ok(Object.values(pkg.scripts).every(command=>command.startsWith('bun')));
+ assert.ok(!existsSync(new URL('../package-lock.json',import.meta.url)));
+ assert.ok(!existsSync(new URL('../.node-version',import.meta.url)));
+ // Bun 1.4.4 removes an empty lockfile when the project has no dependencies.
+ // If dependencies are introduced later, commit the resulting bun.lock.
 });
