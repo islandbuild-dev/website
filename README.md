@@ -80,16 +80,18 @@ HTTPS origin at build time to override the domain in page metadata and the sitem
 
 ### Production deployment
 
-After an approved pull request merges into `main`, GitHub Actions runs
-`bun run verify` and uploads `dist/client/` and the Pages Functions to the
-`islandbuild` Direct Upload project. The GitHub `production` environment allows
-deployments from `main` and holds these settings:
+Connect the `islandbuild` Pages project to `islandbuild-dev/website`. Cloudflare
+builds production when an approved pull request merges into the protected
+`main` branch.
 
-| Setting | Type | Value |
-| --- | --- | --- |
-| `CLOUDFLARE_ACCOUNT_ID` | Variable | The account that owns the Pages project |
-| `VITE_TURNSTILE_SITE_KEY` | Variable | The public Turnstile site key for production |
-| `CLOUDFLARE_API_TOKEN` | Secret | An account token with Cloudflare Pages Edit access |
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Framework preset | None |
+| Root directory | Repository root |
+| Build command | `bun install --frozen-lockfile && bun run verify` |
+| Build output directory | `dist/client` |
+| Build variables | `BUN_VERSION=1.4.4`, `SKIP_DEPENDENCY_INSTALL=1`, `VITE_TURNSTILE_SITE_KEY` |
 
 The build updates the static Content Security Policy with hashes of the inline
 TanStack bootstrap scripts. `bun run verify` type-checks the project, checks the generated output,
