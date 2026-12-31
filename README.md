@@ -1,7 +1,7 @@
 # Island Build — Studio website
 
 The approved Island Build Studio landing page, English and Spanish, with the
-original black/orange design, light/dark/system theme and Signal Flow canvas
+original black/orange design, automatic system light/dark theme and Signal Flow canvas
 animation. This repository is private; no deployment is configured here.
 
 ## Development and production
@@ -18,10 +18,10 @@ exercises the actual emitted JavaScript using DOM and Canvas mocks, and checks
 source and generated files for common secret patterns and sensitive filenames.
 
 - `src/pages/en.html` and `src/pages/es.html`: localized content and markup.
-- `src/metadata.json`: localized SEO and motion status strings.
+- `src/metadata.json`: localized SEO metadata.
 - `src/site.css`: approved responsive visual design.
-- `src/runtime.js`: original Signal Flow geometry, motion and theme controls.
-- `src/theme-init.js`: applies preferences before first paint.
+- `src/runtime.js`: original Signal Flow geometry, system theme and motion preferences.
+- `src/theme-init.js`: applies the system theme before first paint.
 - `public/_headers`: Cloudflare Pages security headers and immutable asset cache.
 - `scripts/build.mjs`: reproducible static build; no network requests.
 - `tests/`: static output and interaction regression tests.
@@ -47,10 +47,12 @@ Disable automatic dependency installation on Pages to avoid invoking another pac
 
 Deployable output is static HTML, CSS, JavaScript, favicon, XML/text and headers.
 English is `/`; Spanish is `/es/` (Pages serves directory index files).
-Language selection uses regular links and works with JS disabled. Color preference
-persists across navigation; animation speed/pause persists within the browser
-tab. Animation defaults to 100% and honors reduced-motion preference; it
-suspends when the hero is offscreen or the document is hidden. The contact
+The compact language dropdown uses regular links and works with JS disabled.
+The theme always follows the system light/dark preference, including when
+JavaScript is disabled; saved manual theme and motion settings are ignored.
+Signal Flow runs at the original maximum speed without the prototype controls,
+honors the system reduced-motion preference, and suspends when the hero is
+offscreen or the document is hidden. The contact
 buttons open localized email drafts; no message is sent automatically.
 No server, database, API keys, Pages Functions or Workers runtime required.
 
@@ -62,7 +64,7 @@ build produces genuinely static Pages output without Laravel or Rust.
 
 The static build and tests are executable without network dependencies. The
 local checks exercise layout-independent particle geometry at five widths,
-browser-storage and media preference behavior, both navigation destinations
+system theme, reduced-motion and menu behavior, both navigation destinations
 and locale metadata, links and local assets. They do not replace live visual
 or accessibility testing in a browser. The secret check is a heuristic,
 not a guarantee against every possible credential format. No cloud deployment

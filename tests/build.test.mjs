@@ -22,8 +22,11 @@ test('two complete standalone static pages, localized SEO, mailto and route navi
     assert.ok(html.includes('href="/es/" hreflang="es"'));
     assert.ok(html.match(new RegExp('data-lang="' + lang + '" aria-current="page"')));
     for (const section of ['services','examples','process','about','faq','contact']) assert.ok(html.includes('id="' + section + '"'));
-    for (const theme of ['light','dark','system']) assert.ok(html.includes('data-theme-choice="' + theme + '"'));
-    assert.ok(html.includes('value="100"'));
+    assert.ok(html.includes('<details class="lang-picker"><summary'));
+    assert.ok(html.includes(lang==='en'?'aria-label="Language: English"':'aria-label="Idioma: Español"'));
+    assert.ok(!/data-theme-choice|theme-switch|hero-status|motion-button|id="pause"|id="speed"|value="100"/.test(html),'no prototype controls');
+    assert.ok(!/<html[^>]*data-theme=/.test(html),'no pinned server-rendered theme');
+    assert.ok(html.includes('<canvas class="scene" id="scene" aria-hidden="true"></canvas>'),'Signal Flow retained');
     assert.equal((html.match(/mailto:bryan@islandbuild.dev\?subject=/g)||[]).length, 2);
     const subjects = [...html.matchAll(/mailto:bryan@islandbuild.dev\?subject=([^&"]+)/g)].map(m=>decodeURIComponent(m[1]));
     assert.ok(subjects.every(s => s.includes(lang === 'es' ? 'Llamada' : '15-minute call')));
@@ -53,6 +56,10 @@ test('assets are local, hashed, CSP-compatible and executable', async () => {
   const headers=get('_headers');
   for(const value of ["default-src 'none'","script-src 'self'","style-src 'self'","connect-src 'none'","frame-ancestors 'none'","immutable"]) assert.ok(headers.includes(value));
   assert.ok(!headers.includes("'unsafe-inline'")&&!headers.includes("'unsafe-eval'"));
+  const css=get('assets/'+assetNames.find(name=>name.endsWith('.css')));
+  assert.ok(css.includes('@media(prefers-color-scheme:light){:root:not([data-theme])'));
+  assert.ok(css.includes('.lang-picker summary')&&css.includes('.lang-options a[aria-current=page]'));
+  assert.ok(!/\.(?:theme-btn|theme-switch|hero-status|motion-button)\b/.test(css));
 });
 test('output has no server entrypoint or credentials; 404, sitemap, robots present', () => {
  assert.deepEqual(readdirSync(dist).sort(),['404.html','_headers','assets','es','index.html','robots.txt','sitemap.xml'].sort());

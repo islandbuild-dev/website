@@ -1,13 +1,10 @@
-/* Read the theme before first paint, without inline scripts or network calls. */
+/* Apply the system color scheme before first paint, including on the 404 page. */
 (() => {
-  const root = document.documentElement;
-  root.dataset.js = 'true';
-  let choice = 'dark';
-  try {
-    const saved = localStorage.getItem('island-build-theme');
-    if (['dark', 'light', 'system'].includes(saved)) choice = saved;
-  } catch {}
-  root.dataset.theme = choice === 'system'
-    ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    : choice;
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => {
+    document.documentElement.dataset.theme = systemTheme.matches ? 'dark' : 'light';
+  };
+  apply();
+  systemTheme.addEventListener('change', apply);
+  window.addEventListener('pageshow', apply);
 })();

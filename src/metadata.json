@@ -2,31 +2,11 @@
   "en": {
     "route": "/",
     "title": "Island Build — Custom software & automation",
-    "description": "Custom platforms, connected systems, and focused improvements. Work directly with Bryan Astacio, founder and lead engineer of Island Build.",
-    "motion": {
-      "pause": "Pause",
-      "play": "Play",
-      "speed": "Motion speed",
-      "animation": "Signal Flow",
-      "still": "Still frame",
-      "paused": "Paused",
-      "suspended": "Suspended",
-      "fallback": "Static fallback"
-    }
+    "description": "Custom platforms, connected systems, and focused improvements. Work directly with Bryan Astacio, founder and lead engineer of Island Build."
   },
   "es": {
     "route": "/es/",
     "title": "Island Build — Software a medida y automatización",
-    "description": "Plataformas a medida, sistemas conectados y mejoras puntuales. Trabaja directamente con Bryan Astacio, fundador e ingeniero principal de Island Build.",
-    "motion": {
-      "pause": "Pausar",
-      "play": "Reproducir",
-      "speed": "Velocidad de animación",
-      "animation": "Signal Flow",
-      "still": "Imagen fija",
-      "paused": "En pausa",
-      "suspended": "Suspendida",
-      "fallback": "Imagen estática"
-    }
+    "description": "Plataformas a medida, sistemas conectados y mejoras puntuales. Trabaja directamente con Bryan Astacio, fundador e ingeniero principal de Island Build."
   }
 }
