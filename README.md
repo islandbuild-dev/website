@@ -1,2 +1,66 @@
-# website
-Island Build bilingual Studio landing page
+# Island Build — Studio website
+
+The approved Island Build Studio landing page, English and Spanish, with the
+original black/orange design, light/dark/system theme and Signal Flow canvas
+animation. This repository is private; no deployment is configured here.
+
+## Development and production
+
+Requirements: Node.js 22+ and npm. There are no third-party dependencies.
+
+```sh
+npm ci
+npm run build
+npm run verify
+```
+
+The build writes `dist/`. Verification builds, tests the HTML/output contract,
+exercises the actual emitted JavaScript using DOM and Canvas mocks, and checks
+source and generated files for common secret patterns and sensitive filenames.
+
+- `src/pages/en.html` and `src/pages/es.html`: localized content and markup.
+- `src/metadata.json`: localized SEO and motion status strings.
+- `src/site.css`: approved responsive visual design.
+- `src/runtime.js`: original Signal Flow geometry, motion and theme controls.
+- `src/theme-init.js`: applies preferences before first paint.
+- `public/_headers`: Cloudflare Pages security headers and immutable asset cache.
+- `scripts/build.mjs`: reproducible static build; no network requests.
+- `tests/`: static output and interaction regression tests.
+
+Canonical metadata defaults to the intended business domain
+`https://islandbuild.dev`. Override with a bare HTTPS `SITE_ORIGIN` at build time
+if a different canonical hostname is chosen.
+
+## Cloudflare Pages configuration (not deployed)
+
+| Setting | Value |
+| --- | --- |
+| Production branch | main |
+| Framework preset | None |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js | 22+ (pinned by .node-version) |
+
+Deployable output is static HTML, CSS, JavaScript, favicon, XML/text and headers.
+English is `/`; Spanish is `/es/` (Pages serves directory index files).
+Language selection uses regular links and works with JS disabled. Color preference
+persists across navigation; animation speed/pause persists within the browser
+tab. Animation defaults to 100% and honors reduced-motion preference; it
+suspends when the hero is offscreen or the document is hidden. The contact
+buttons open localized email drafts; no message is sent automatically.
+No server, database, API keys, Pages Functions or Workers runtime required.
+
+The earlier Laravel Rust v0.1.3 starter overlay is not the deployment runtime:
+the approved landing content and Canvas geometry do not need a backend, so this
+build produces genuinely static Pages output without Laravel or Rust.
+
+## Verification scope
+
+The static build and tests are executable without network dependencies. The
+local checks exercise layout-independent particle geometry at five widths,
+browser-storage and media preference behavior, both navigation destinations
+and locale metadata, links and local assets. They do not replace live visual
+or accessibility testing in a browser. The secret check is a heuristic,
+not a guarantee against every possible credential format. No cloud deployment
+or live Cloudflare environment has been tested or enabled.
