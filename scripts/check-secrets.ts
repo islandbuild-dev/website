@@ -3,7 +3,7 @@ import { readdir } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const patterns = [
+const patterns: [label: string, pattern: RegExp][] = [
   ['private key', /-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----/],
   ['GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/],
   ['AWS access key', /\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/],
@@ -14,9 +14,9 @@ const patterns = [
   ['credential URL', /\b(?:https?|postgres(?:ql)?|mysql|mongodb(?:\+srv)?|redis):\/\/[^\s/'":]+:[^\s/'"@]+@/i],
   ['credential assignment', /\b(?:password|passwd|api[_-]?key|client[_-]?secret|access[_-]?token|secret[_-]?key|auth[_-]?token)\s*[:=]\s*["'][^"'\n]{8,}["']/i],
 ];
-const findings = [];
+const findings: string[] = [];
 let fileCount = 0;
-async function scan(dir) {
+async function scan(dir: string) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name), rel = relative(root, path);
     if (['.git', 'node_modules', 'coverage'].includes(entry.name)) continue;
@@ -25,7 +25,7 @@ async function scan(dir) {
     }
     if (entry.isDirectory()) { await scan(path); continue; }
     if (!entry.isFile()) { findings.push(rel + ': unexpected nonregular entry'); continue; }
-    if (rel === 'scripts/check-secrets.mjs') continue; // pattern definitions, not app data
+    if (rel === 'scripts/check-secrets.ts') continue; // pattern definitions, not app data
     fileCount++;
     const bytes = Buffer.from(await Bun.file(path).arrayBuffer());
     if (bytes.includes(0)) { findings.push(rel + ': unexpected binary file'); continue; }

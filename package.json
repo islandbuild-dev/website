@@ -7,10 +7,26 @@
     "bun": ">=1.4.4"
   },
   "scripts": {
-    "build": "bun scripts/build.mjs",
+    "dev": "bun --bun vite",
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
     "test": "bun test",
-    "check:secrets": "bun scripts/check-secrets.mjs",
-    "verify": "bun run build && bun test && bun run check:secrets"
+    "check:secrets": "bun scripts/check-secrets.ts",
+    "verify": "bun run typecheck && bun run build && bun test && bun run check:secrets"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.4.4",
+  "dependencies": {
+    "@tanstack/react-router": "1.172.1",
+    "@tanstack/react-start": "1.170.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
 }

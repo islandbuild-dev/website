@@ -1,0 +1,260 @@
+{
+  "en": {
+    "skip": "Skip to services",
+    "brandLabel": "Island Build home",
+    "navLabel": "Main navigation",
+    "nav": {
+      "services": "Services",
+      "examples": "Example",
+      "process": "Process",
+      "about": "About"
+    },
+    "languageLabel": "Language",
+    "languageSummary": "Language: English",
+    "menu": "Menu",
+    "talk": "Let’s talk ↗",
+    "call": "Request a 15-minute call",
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%2015-minute%20call&body=Hi%20Bryan%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project.%0A%0AProject%20or%20workflow%3A%0A%0ATwo%20suggested%20times%20%28including%20time%20zone%29%3A%0A%0A",
+    "hero": {
+      "eyebrow": "Independent software studio",
+      "title": "Software built",
+      "accent": "around your business.",
+      "intro": "Custom platforms, connected systems, and focused improvements. Work directly with an engineer who scopes, builds, and tests the software with you.",
+      "explore": "Explore services",
+      "meta": "15 minutes with Bryan · English or Spanish"
+    },
+    "services": {
+      "label": "Services",
+      "title": "One engineering partner. Three ways to move forward.",
+      "intro": "Whether you need a first release, a smoother workflow, or a reliable fix, we start with the work that matters.",
+      "items": [
+        {
+          "name": "Build",
+          "title": "Start with a working platform.",
+          "description": "Customer portals, websites, web and mobile apps, and internal tools built around one complete task.",
+          "deliverable": "First deliverable: A focused first release"
+        },
+        {
+          "name": "Automate",
+          "title": "Make your tools work together.",
+          "description": "Connect systems, move data, and automate repetitive work. Add AI only where it helps solve a defined problem.",
+          "deliverable": "First deliverable: One connected workflow"
+        },
+        {
+          "name": "Fix & improve",
+          "title": "Get existing software back on track.",
+          "description": "From broken checkouts and failing integrations to maintenance and improvements, start with a defined problem.",
+          "deliverable": "First deliverable: A scoped, verified fix"
+        }
+      ]
+    },
+    "example": {
+      "label": "Illustrative workflow",
+      "title": "From request to resolution.",
+      "intro": "Imagine a customer request arriving in an inbox. Instead of copying details between tools, a connected workflow can capture the information, check it, and route the next action.",
+      "diagramLabel": "Workflow concept",
+      "nodes": [
+        {
+          "label": "Input",
+          "title": "Customer request",
+          "description": "Email or form"
+        },
+        {
+          "label": "Transform",
+          "title": "Validate & route",
+          "description": "Rules and review"
+        },
+        {
+          "label": "Output",
+          "title": "Team task",
+          "description": "Clear next action"
+        }
+      ],
+      "note": "Conceptual example — not a client case study or measured result."
+    },
+    "process": {
+      "label": "How we work",
+      "title": "Clear scope. Real software.",
+      "intro": "A defined outcome, a practical build, and a handoff you can understand.",
+      "steps": [
+        {
+          "title": "Define the first outcome",
+          "description": "Pick a task, agree on what success looks like, and put the scope, timeline, and price in writing."
+        },
+        {
+          "title": "Build and test",
+          "description": "Bryan implements the work, using AI agents where useful for development and testing."
+        },
+        {
+          "title": "Review and hand over",
+          "description": "Test the normal cases and exceptions together. Receive the source code and operating notes."
+        }
+      ]
+    },
+    "about": {
+      "label": "About Island Build",
+      "title": "Work directly with the person building it.",
+      "intro": "I’m Bryan Astacio, founder and lead engineer at Island Build. I work with local and international businesses, startups, and agencies. From the first conversation through handoff, you work directly with me.",
+      "role": "Founder & lead engineer",
+      "note": "Based in the Dominican Republic · English and Spanish"
+    },
+    "faq": {
+      "label": "Before we start",
+      "title": "Common questions.",
+      "items": [
+        {
+          "question": "Can we start with a small project?",
+          "answer": "Yes. Bring a problem and the outcome you want. We can define a paid fix, a workflow pilot, or a focused first release."
+        },
+        {
+          "question": "Do you build with AI?",
+          "answer": "I use AI agents to help with development and testing. AI is only added to the finished software when it serves a specific purpose."
+        },
+        {
+          "question": "What do I get at handoff?",
+          "answer": "The source code and operating notes for the agreed work, plus a walkthrough of the tested functionality."
+        },
+        {
+          "question": "What does it cost?",
+          "answer": "It depends on the scope and systems involved. I’ll propose the work, timeline, and price before you commit."
+        }
+      ]
+    },
+    "contact": {
+      "label": "Let’s talk",
+      "title": "What should we build first?",
+      "intro": "Bring one problem, idea, or workflow. Let’s use a short call to figure out the most useful next step.",
+      "note": "Opens an email draft to Bryan. Nothing is sent or booked automatically."
+    },
+    "backToTop": "Back to top ↑"
+  },
+  "es": {
+    "skip": "Ir a los servicios",
+    "brandLabel": "Inicio de Island Build",
+    "navLabel": "Navegación principal",
+    "nav": {
+      "services": "Servicios",
+      "examples": "Ejemplo",
+      "process": "Proceso",
+      "about": "Sobre Island Build"
+    },
+    "languageLabel": "Idioma",
+    "languageSummary": "Idioma: Español",
+    "menu": "Menú",
+    "talk": "Hablemos ↗",
+    "call": "Solicita una llamada de 15 minutos",
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%20Llamada%20de%2015%20minutos&body=Hola%20Bryan%2C%0A%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto.%0A%0AProyecto%20o%20flujo%20de%20trabajo%3A%0A%0ADos%20horarios%20sugeridos%20%28incluye%20zona%20horaria%29%3A%0A%0A",
+    "hero": {
+      "eyebrow": "Estudio de software independiente",
+      "title": "Software diseñado",
+      "accent": "para tu negocio.",
+      "intro": "Plataformas a medida, sistemas conectados y mejoras puntuales. Trabaja directamente con el ingeniero que define el alcance, desarrolla y prueba el software contigo.",
+      "explore": "Explorar servicios",
+      "meta": "15 minutos con Bryan · Español o inglés"
+    },
+    "services": {
+      "label": "Servicios",
+      "title": "Un aliado tecnológico. Tres formas de avanzar.",
+      "intro": "Ya sea que necesites una primera versión, un flujo de trabajo más eficiente o resolver un problema, empezamos por lo que realmente importa.",
+      "items": [
+        {
+          "name": "Desarrollo",
+          "title": "Empieza con una plataforma que funcione.",
+          "description": "Portales para clientes, sitios web, aplicaciones web y móviles, y herramientas internas diseñadas para resolver una tarea completa.",
+          "deliverable": "Primera entrega: Una primera versión bien definida"
+        },
+        {
+          "name": "Automatización",
+          "title": "Conecta tus herramientas.",
+          "description": "Integramos sistemas, movemos datos y automatizamos tareas repetitivas. Incorporamos IA solo cuando ayuda a resolver un problema concreto.",
+          "deliverable": "Primera entrega: Un flujo de trabajo conectado"
+        },
+        {
+          "name": "Correcciones y mejoras",
+          "title": "Recupera el buen funcionamiento de tu software.",
+          "description": "Desde procesos de pago que fallan e integraciones rotas hasta mantenimiento y mejoras, comenzamos con un problema definido.",
+          "deliverable": "Primera entrega: Una corrección con alcance y pruebas"
+        }
+      ]
+    },
+    "example": {
+      "label": "Ejemplo ilustrativo",
+      "title": "De la solicitud a la solución.",
+      "intro": "Imagina que recibes una solicitud de un cliente por correo. En vez de copiar la información entre herramientas, un flujo conectado puede capturar los datos, validarlos y dirigirlos al siguiente paso.",
+      "diagramLabel": "Concepto de flujo de trabajo",
+      "nodes": [
+        {
+          "label": "Entrada",
+          "title": "Solicitud del cliente",
+          "description": "Correo o formulario"
+        },
+        {
+          "label": "Procesamiento",
+          "title": "Validar y dirigir",
+          "description": "Reglas y revisión"
+        },
+        {
+          "label": "Resultado",
+          "title": "Tarea para el equipo",
+          "description": "Próxima acción clara"
+        }
+      ],
+      "note": "Ejemplo conceptual; no representa un caso de cliente ni un resultado medido."
+    },
+    "process": {
+      "label": "Cómo trabajamos",
+      "title": "Alcance claro. Software real.",
+      "intro": "Un resultado definido, una implementación práctica y una entrega que puedes entender.",
+      "steps": [
+        {
+          "title": "Definimos el primer resultado",
+          "description": "Elegimos una tarea, acordamos cómo verificar el éxito y dejamos por escrito el alcance, el plazo y el costo."
+        },
+        {
+          "title": "Desarrollo y pruebas",
+          "description": "Bryan implementa el trabajo y utiliza agentes de IA cuando son útiles para el desarrollo y las pruebas."
+        },
+        {
+          "title": "Revisión y entrega",
+          "description": "Probamos los casos habituales y las excepciones juntos. Recibes el código fuente y las notas de operación."
+        }
+      ]
+    },
+    "about": {
+      "label": "Sobre Island Build",
+      "title": "Trabaja directamente con quien desarrolla tu software.",
+      "intro": "Soy Bryan Astacio, fundador e ingeniero principal de Island Build. Trabajo con empresas locales e internacionales, startups y agencias. Desde la primera conversación hasta la entrega, trabajas directamente conmigo.",
+      "role": "Fundador e ingeniero principal",
+      "note": "Desde República Dominicana · Español e inglés"
+    },
+    "faq": {
+      "label": "Antes de empezar",
+      "title": "Preguntas frecuentes.",
+      "items": [
+        {
+          "question": "¿Podemos empezar con un proyecto pequeño?",
+          "answer": "Sí. Cuéntame qué problema tienes y qué resultado buscas. Podemos definir una corrección pagada, un piloto de automatización o una primera versión con alcance definido."
+        },
+        {
+          "question": "¿Desarrollas con inteligencia artificial?",
+          "answer": "Utilizo agentes de IA para apoyar el desarrollo y las pruebas. Solo incorporo IA al software final cuando cumple un propósito específico."
+        },
+        {
+          "question": "¿Qué recibo al finalizar?",
+          "answer": "El código fuente y las notas de operación del trabajo acordado, además de una revisión de las funciones que probamos."
+        },
+        {
+          "question": "¿Cuánto cuesta?",
+          "answer": "Depende del alcance y de los sistemas involucrados. Te presentaré una propuesta con el trabajo, el plazo y el precio antes de que te comprometas."
+        }
+      ]
+    },
+    "contact": {
+      "label": "Hablemos",
+      "title": "¿Qué construimos primero?",
+      "intro": "Trae un problema, una idea o un flujo de trabajo. Aprovechemos una llamada breve para identificar el próximo paso más útil.",
+      "note": "Abre un borrador de correo para Bryan. No se envía ni se reserva nada automáticamente."
+    },
+    "backToTop": "Volver arriba ↑"
+  }
+}
