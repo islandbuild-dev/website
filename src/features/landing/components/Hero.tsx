@@ -16,11 +16,12 @@ export function Hero({ text, booking }: { text: LandingCopy; booking?: BookingLi
       <div className="veil" aria-hidden="true" />
       <div className="wrap" id="hero-copy">
         <div className="hero-content">
-          <div className="eyebrow">{hero.eyebrow}</div>
-          <h1>{hero.title}</h1>
+          <h1>
+            {`${hero.title} `}
+            <span>{hero.accent}</span>
+          </h1>
           <p>{hero.intro}</p>
           <ContactLink text={text} booking={booking} />
-          <div className="meta">{hero.meta}</div>
           {!booking && <div className="email-note">{text.contact.note}</div>}
         </div>
       </div>

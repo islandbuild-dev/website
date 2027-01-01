@@ -10,21 +10,42 @@ const assetNames = readdirSync(new URL('assets/', dist));
 
 test('two complete standalone static pages, localized SEO, mailto and route navigation', () => {
   for (const [lang, route, path, mainCopy] of [
-    ['en', '/', 'index.html', 'Stop wasting hours copying data and chasing clients.'],
-    ['es', '/es/', 'es/index.html', 'Deja de perder horas copiando datos y persiguiendo clientes.'],
+    ['en', '/', 'index.html', 'Tell me what slows your business down. <span>I’ll build the fix.</span>'],
+    ['es', '/es/', 'es/index.html', 'Dime qué frena tu negocio. <span>Yo construyo la solución.</span>'],
   ] as const) {
     const html = get(path);
     assert.ok(html.includes('<html lang="' + lang + '"'));
     assert.ok(html.includes('href="' + origin + route + '"'));
-    assert.ok(html.includes(`<h1>${mainCopy}</h1>`));
+    assert.ok(html.replaceAll('&#x27;', "'").includes(`<h1>${mainCopy}</h1>`));
+    assert.ok(html.includes(`<title>${meta[lang].title}</title>`));
     assert.ok(html.includes('href="https://www.linkedin.com/in/brya0x"'));
     assert.doesNotMatch(html, /whatsapp|wa\.me/i);
     assert.ok(html.includes(lang === 'es' ? 'Ejemplo conceptual' : 'Conceptual example'));
     assert.ok(html.includes(lang === 'es' ? '10 años de experiencia' : '10 years of software'));
     assert.ok(html.includes('© 2027 Island Build'));
     const services = html.split('id="services"')[1].split('</section>')[0];
+    const development = html.split('id="development"')[1].split('</section>')[0];
+    assert.ok(development.includes(lang === 'es' ? 'Desarrollo con agentes de IA' : 'Agentic development'));
+    assert.ok(development.includes('Model Context Protocol') && development.includes('skills'));
+    const flow = development.split('id="idea-to-solution"')[1].split('</figure>')[0];
+    assert.ok(flow.includes(lang === 'es' ? 'De la idea a la solución' : 'From idea to solution'));
+    const steps = [...flow.matchAll(/<small aria-hidden="true">(\d+)<\/small>([^<]+)<\/strong>/g)];
+    assert.deepEqual(steps.map((step) => step[1]), ['01', '02', '03', '04', '05', '06']);
+    assert.deepEqual(steps.slice(3, 5).map((step) => step[2]), lang === 'es' ? ['Pruebas', 'Revisión'] : ['Testing', 'Review']);
+    const groups = [...flow.matchAll(/<ul role="list">(.*?)<\/ul>/g)];
+    assert.equal(groups.length, 2);
+    for (const group of groups) assert.equal(group[1].match(/class="check-icon"/g)?.length, 3);
+    const titles = (html: string) => [...html.matchAll(/<strong>([^<]+)<\/strong>/g)].map((match) => match[1]);
+    assert.deepEqual(titles(groups[0][1]), lang === 'es'
+      ? ['Pruebas unitarias', 'Pruebas de integración', 'Pruebas de UX']
+      : ['Unit tests', 'Integration tests', 'UX testing']);
+    assert.deepEqual(titles(groups[1][1]), lang === 'es'
+      ? ['Revisión de seguridad', 'SEO y observabilidad', 'Experiencia UX/UI']
+      : ['Security reviews', 'SEO &amp; observability', 'UX/UI experience']);
+    assert.equal(development.match(/<h3>/g)?.length, 3);
     assert.equal(services.match(/<li>/g)?.length, 3);
     assert.ok(services.includes(lang === 'es' ? 'borradores de cotizaciones' : 'Draft quotes from a request'));
+    assert.ok(services.includes(lang === 'es' ? 'Tu primera automatización en dos semanas.' : 'Your first automation in two weeks, from US$1,500.'));
     const liveBooking = Boolean(Bun.env.VITE_TURNSTILE_SITE_KEY?.trim());
     const call = lang === 'es'
       ? (liveBooking ? 'Reserva 15 minutos' : 'Solicita una llamada de 15 minutos')
@@ -41,10 +62,16 @@ test('two complete standalone static pages, localized SEO, mailto and route navi
         assert.ok(section.includes('(EST)') && section.includes('(EDT)'));
       }
       if (id !== 'contact') {
-        assert.ok(section.includes(lang === 'es' ? 'hasta dos herramientas conectadas' : 'up to two connected tools'));
+        if (id === 'hero') {
+          assert.ok(section.includes(lang === 'es'
+            ? 'Aplicaciones, sitios web y automatizaciones, con 10 años de experiencia en software.'
+            : 'Apps, websites and automations, built on 10 years of software experience.'));
+        } else {
+          assert.ok(section.includes(lang === 'es' ? 'hasta dos herramientas conectadas' : 'up to two connected tools'));
+        }
         assert.equal(section.includes(lang === 'es' ? 'cuando me das los accesos' : 'when you provide the required access'), id === 'faq');
         assert.equal(section.includes(lang === 'es' ? 'no incluye suscripciones de terceros' : 'Third-party subscriptions are not included'), id === 'faq');
-        if (lang === 'en') assert.ok(section.includes('From US$1,500'));
+        if (lang === 'en' && id === 'faq') assert.ok(section.includes('From US$1,500'));
       }
     }
     if (lang === 'es') assert.doesNotMatch(html, /US\$|USD|1,500/);

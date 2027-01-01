@@ -17,7 +17,7 @@
     "booking": {
       "title": "Book a 15-minute call",
       "close": "Close booking",
-      "intro": "Tell me which task takes up the most time. We’ll look at how to automate it.",
+      "intro": "Tell me what’s slowing your business down. We’ll look at whether it’s worth fixing and where to start.",
       "meeting": "15 minutes on Google Meet · English or Spanish",
       "choose": "Choose a time",
       "loading": "Finding available times…",
@@ -42,33 +42,33 @@
       "email": "Prefer email? Write to Bryan",
       "call": "Book 15 minutes"
     },
-    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%2015-minute%20call&body=Hi%20Bryan%2C%0A%0AI%E2%80%99d%20like%20to%20schedule%20a%2015-minute%20call.%0A%0ATask%20I%20want%20to%20automate%3A%0A%0ATwo%20times%20that%20work%20for%20me%20(including%20time%20zone)%3A%0A",
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%2015-minute%20call&body=Hi%20Bryan%2C%0A%0AI%E2%80%99d%20like%20to%20schedule%20a%2015-minute%20call.%0A%0AWhat%E2%80%99s%20slowing%20my%20business%20down%3A%0A%0ATwo%20times%20that%20work%20for%20me%20(including%20time%20zone)%3A%0A",
     "hero": {
-      "eyebrow": "Business process automation",
-      "title": "Stop wasting hours copying data and chasing clients.",
-      "intro": "I connect your inbox to your customer list so every inquiry gets logged and followed up. One workflow, up to two connected tools, in two weeks. From US$1,500, fixed in writing before we start.",
-      "meta": "Talk directly with Bryan Astacio · English or Spanish"
+      "title": "Tell me what slows your business down.",
+      "accent": "I’ll build the fix.",
+      "intro": "Apps, websites and automations, built on 10 years of software experience."
     },
     "services": {
       "label": "Services",
-      "title": "Automate your customer follow-up.",
-      "intro": "Tell me which task takes up the most time.",
+      "title": "Start with one task.",
+      "intro": "If it takes up hours every week or costs you customers, it’s a good place to start.",
       "other": "Other services",
       "items": [
         {
           "name": "Custom software",
-          "description": "I build customer portals, websites, web and mobile apps, and internal tools around a specific task."
+          "description": "I build websites, web and mobile apps, customer portals and internal tools."
         },
         {
           "name": "Fixes and improvements",
-          "description": "I diagnose and fix problems with payments, integrations and existing apps."
+          "description": "I find and fix problems in the website, app or integrations you already have."
         }
       ],
       "examples": [
         "Log every inquiry automatically",
         "Get reminded before a lead goes cold",
         "Draft quotes from a request"
-      ]
+      ],
+      "offer": "Your first automation in two weeks, from US$1,500."
     },
     "example": {
       "label": "Illustrative workflow",
@@ -95,28 +95,66 @@
       "note": "Conceptual example — not a client case study or measured result."
     },
     "process": {
-      "label": "How we work",
+      "label": "How I work",
       "title": "A fixed price, agreed up front.",
       "intro": "You get the scope, timeline and price in writing before I start.",
       "steps": [
         {
-          "title": "Choose a process",
-          "description": "Show me how you do it today. Together we decide which steps to automate and what still needs your approval."
+          "title": "Show me the problem",
+          "description": "Walk me through how you do it today. Together we decide what to build and which steps still need your approval."
         },
         {
           "title": "Build and test",
-          "description": "I connect your tools and test what happens when data is missing or a request comes in twice."
+          "description": "AI agents help me build it. I review the code and test what happens when data is missing or a request comes in twice."
         },
         {
           "title": "Review and hand over",
-          "description": "Test the normal cases and exceptions together. Receive the source code and operating notes."
+          "description": "We test the normal cases and exceptions together. You get the source code and operating notes."
         }
       ]
+    },
+    "development": {
+      "label": "Agentic development",
+      "title": "Software you can change with confidence.",
+      "intro": "I give AI agents specific tasks, like writing code or testing a change. I review their work, check permissions and decide what goes live.",
+      "flow": {
+        "caption": "From idea to solution",
+        "example": "Example · Customer follow-up",
+        "replay": "Replay",
+        "idea": { "title": "Gather information", "text": "You show me where inquiries get missed." },
+        "plan": { "title": "Plan the solution", "text": "We choose who gets a reminder and when." },
+        "build": { "title": "Build the solution", "text": "I connect your inbox to your task list." },
+        "testing": {
+          "title": "Testing",
+          "unit": { "title": "Unit tests", "text": "A duplicate message should create just one task." },
+          "integration": { "title": "Integration tests", "text": "I send a test email and check that the task appears." },
+          "ux": { "title": "UX testing", "text": "You try completing the task on your phone." }
+        },
+        "review": {
+          "title": "Review",
+          "security": { "title": "Security reviews", "text": "I review the code and check who can read or change your data." },
+          "visibility": { "title": "SEO & observability", "text": "I check that search engines can find public pages and that failed reminders trigger alerts." },
+          "design": { "title": "UX/UI experience", "text": "I check labels, contrast and error messages on mobile and desktop." }
+        },
+        "solution": { "title": "Solution", "text": "You get one reminder per inquiry, even if it arrives twice." }
+      },
+      "access": {
+        "title": "Limited access",
+        "description": "I use the Model Context Protocol (MCP) to connect agents only to the tools they need. An agent can test a form with sample data without seeing your customer list."
+      },
+      "checks": {
+        "title": "Repeatable tests",
+        "description": "I give agents reusable instructions called skills so they can rerun the same checks, like submitting a form twice, after each change."
+      },
+      "maintenance": {
+        "title": "Easier updates",
+        "description": "I keep your business rules separate from the tools you use. That way, switching email providers doesn’t mean rebuilding your workflow."
+      }
     },
     "about": {
       "label": "About Island Build",
       "title": "10 years of software engineering experience.",
-      "intro": "I’m Bryan Astacio, founder of Island Build. You work directly with me. I map out your process with you, build the automation and show you how to use it.",
+      "intro": "I’m Bryan Astacio. I’ve spent my career building software, most recently web and mobile apps. I started Island Build to do that work directly with small businesses. You’ll deal with me from the first call to the handoff.",
       "portraitAlt": "Bryan Astacio, founder of Island Build",
       "role": "Founder & lead engineer",
       "note": "Based in the Dominican Republic · English and Spanish"
@@ -126,12 +164,12 @@
       "title": "Common questions.",
       "items": [
         {
-          "question": "Can we start with a small project?",
-          "answer": "Yes. We can start with one task, like recording new inquiries or scheduling follow-ups."
+          "question": "Why not use a tool that already exists?",
+          "answer": "Sometimes you should. If an existing tool solves the problem, I’ll tell you and can help you set it up. I only build what’s missing."
         },
         {
           "question": "Do you build with AI?",
-          "answer": "I use AI agents to help with development and testing. AI is only added to the finished software when it serves a specific purpose."
+          "answer": "Yes. AI agents help me write and test the code. I plan the work, review it and decide what gets delivered. I only put AI inside your software when it serves a specific purpose."
         },
         {
           "question": "What do I get at handoff?",
@@ -139,14 +177,14 @@
         },
         {
           "question": "What does it cost?",
-          "answer": "From US$1,500 for one workflow with up to two connected tools. We agree on a fixed price in writing before we start. The two weeks start when you provide the required access. Third-party subscriptions are not included."
+          "answer": "From US$1,500 for one workflow with up to two connected tools. Apps, websites and larger projects are quoted separately. We agree on a fixed price in writing before we start. The two weeks start when you provide the required access. Third-party subscriptions are not included."
         }
       ]
     },
     "contact": {
       "label": "Let’s talk",
-      "title": "Which task takes up the most time?",
-      "intro": "In 15 minutes, we’ll look at how you do it now and what you could automate first.",
+      "title": "What’s slowing your business down?",
+      "intro": "In 15 minutes, we’ll go over the problem and what it costs you. If it isn’t worth building, I’ll tell you.",
       "note": "Request a time by email. I’ll reply to confirm.",
       "schedule": {
         "label": "Call hours",
@@ -183,7 +221,7 @@
     "booking": {
       "title": "Reserva una llamada de 15 minutos",
       "close": "Cerrar ventana de reserva",
-      "intro": "Cuéntame qué tarea te quita más tiempo. Veremos cómo automatizarla.",
+      "intro": "Cuéntame qué está frenando tu negocio. Veremos si vale la pena resolverlo y por dónde empezar.",
       "meeting": "15 minutos por Google Meet · Español o inglés",
       "choose": "Elige un horario",
       "loading": "Buscando horarios disponibles…",
@@ -208,33 +246,33 @@
       "email": "¿Prefieres el correo? Escríbele a Bryan",
       "call": "Reserva 15 minutos"
     },
-    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%20Llamada%20de%2015%20minutos&body=Hola%20Bryan%2C%0A%0AQuisiera%20coordinar%20una%20llamada%20de%2015%20minutos.%0A%0ATarea%20que%20quiero%20automatizar%3A%0A%0ADos%20horarios%20que%20me%20funcionan%20(con%20zona%20horaria)%3A%0A",
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%20Llamada%20de%2015%20minutos&body=Hola%20Bryan%2C%0A%0AQuisiera%20coordinar%20una%20llamada%20de%2015%20minutos.%0A%0AQu%C3%A9%20est%C3%A1%20frenando%20mi%20negocio%3A%0A%0ADos%20horarios%20que%20me%20funcionan%20(con%20zona%20horaria)%3A%0A",
     "hero": {
-      "eyebrow": "Automatización de procesos",
-      "title": "Deja de perder horas copiando datos y persiguiendo clientes.",
-      "intro": "Conecto tu correo con tu lista de clientes para que cada solicitud quede registrada y con seguimiento. Un proceso, hasta dos herramientas conectadas, en dos semanas. Acordamos un precio fijo por escrito antes de empezar.",
-      "meta": "Habla con Bryan Astacio · Español o inglés"
+      "title": "Dime qué frena tu negocio.",
+      "accent": "Yo construyo la solución.",
+      "intro": "Aplicaciones, sitios web y automatizaciones, con 10 años de experiencia en software."
     },
     "services": {
       "label": "Servicios",
-      "title": "Automatiza el seguimiento de tus clientes.",
-      "intro": "Tú me dices qué tarea te quita más tiempo.",
+      "title": "Empieza con una tarea.",
+      "intro": "Si te quita horas cada semana o te hace perder clientes, es un buen punto de partida.",
       "other": "Otros servicios",
       "items": [
         {
           "name": "Desarrollo a medida",
-          "description": "Desarrollo portales para clientes, sitios web, aplicaciones web y móviles y herramientas internas para resolver una tarea concreta."
+          "description": "Creo sitios web, aplicaciones web y móviles, portales para clientes y herramientas internas."
         },
         {
           "name": "Correcciones y mejoras",
-          "description": "Diagnostico y corrijo fallos en pagos, integraciones y aplicaciones existentes."
+          "description": "Busco y corrijo problemas en el sitio web, la aplicación o las integraciones que ya tienes."
         }
       ],
       "examples": [
         "Registra cada consulta automáticamente",
         "Recibe un aviso antes de que un cliente potencial pierda el interés",
         "Prepara borradores de cotizaciones a partir de una solicitud"
-      ]
+      ],
+      "offer": "Tu primera automatización en dos semanas."
     },
     "example": {
       "label": "Ejemplo ilustrativo",
@@ -261,17 +299,17 @@
       "note": "Ejemplo conceptual; no representa un caso de cliente ni un resultado medido."
     },
     "process": {
-      "label": "Cómo trabajamos",
+      "label": "Cómo trabajo",
       "title": "Precio fijo desde el inicio.",
       "intro": "Antes de empezar, recibes por escrito el alcance, el plazo y el precio.",
       "steps": [
         {
-          "title": "Elegimos un proceso",
-          "description": "Me enseñas cómo lo haces hoy. Decidimos qué pasos automatizar y cuáles necesitan tu aprobación."
+          "title": "Me muestras el problema",
+          "description": "Me enseñas cómo lo haces hoy. Juntos decidimos qué construir y qué pasos necesitan tu aprobación."
         },
         {
           "title": "Desarrollo y pruebas",
-          "description": "Conecto tus herramientas y pruebo qué pasa si faltan datos o llega una solicitud duplicada."
+          "description": "Lo desarrollo con agentes de IA. Reviso el código y pruebo qué pasa si faltan datos o llega una solicitud duplicada."
         },
         {
           "title": "Revisión y entrega",
@@ -279,10 +317,48 @@
         }
       ]
     },
+    "development": {
+      "label": "Desarrollo con agentes de IA",
+      "title": "Software que puedes adaptar con confianza.",
+      "intro": "Les asigno tareas concretas a los agentes de IA, como escribir código o probar un cambio. Reviso su trabajo, compruebo los permisos y decido qué se publica.",
+      "flow": {
+        "caption": "De la idea a la solución",
+        "example": "Ejemplo · Seguimiento de clientes",
+        "replay": "Repetir",
+        "idea": { "title": "Recopilar información", "text": "Me muestras dónde se pierden las consultas." },
+        "plan": { "title": "Planificar la solución", "text": "Decidimos quién recibe el aviso y cuándo." },
+        "build": { "title": "Crear la solución", "text": "Conecto tu correo con tu lista de tareas." },
+        "testing": {
+          "title": "Pruebas",
+          "unit": { "title": "Pruebas unitarias", "text": "Un mensaje duplicado debe generar una sola tarea." },
+          "integration": { "title": "Pruebas de integración", "text": "Envío un correo de prueba y verifico que aparezca la tarea." },
+          "ux": { "title": "Pruebas de UX", "text": "Pruebas si es fácil completar la tarea desde tu celular." }
+        },
+        "review": {
+          "title": "Revisión",
+          "security": { "title": "Revisión de seguridad", "text": "Reviso el código y quién puede ver o modificar tus datos." },
+          "visibility": { "title": "SEO y observabilidad", "text": "Verifico que los buscadores encuentren las páginas públicas y que se genere una alerta si falla un aviso." },
+          "design": { "title": "Experiencia UX/UI", "text": "Reviso los textos, el contraste y los mensajes de error en celular y computadora." }
+        },
+        "solution": { "title": "Solución", "text": "Recibes un solo aviso por consulta, aunque llegue dos veces." }
+      },
+      "access": {
+        "title": "Acceso limitado",
+        "description": "Uso el protocolo MCP (Model Context Protocol) para conectar a los agentes solo con las herramientas que necesitan. Un agente puede probar un formulario con datos ficticios sin ver tu lista de clientes."
+      },
+      "checks": {
+        "title": "Pruebas repetibles",
+        "description": "Doy a los agentes instrucciones reutilizables llamadas skills para repetir las mismas pruebas después de cada cambio, como enviar un formulario dos veces."
+      },
+      "maintenance": {
+        "title": "Cambios más sencillos",
+        "description": "Separo tus reglas de negocio de las herramientas que usas. Así puedes cambiar de proveedor de correo sin rehacer todo el proceso."
+      }
+    },
     "about": {
       "label": "Sobre Island Build",
       "title": "10 años de experiencia desarrollando software.",
-      "intro": "Soy Bryan Astacio, fundador de Island Build. Trabajas directamente conmigo. Revisamos juntos tu proceso, desarrollo la automatización y te enseño a usarla.",
+      "intro": "Soy Bryan Astacio. Me dedico a desarrollar software y, en los últimos años, aplicaciones web y móviles. Creé Island Build para hacer ese trabajo directamente con pequeños negocios. Hablas conmigo desde la primera llamada hasta la entrega.",
       "portraitAlt": "Bryan Astacio, fundador de Island Build",
       "role": "Fundador e ingeniero principal",
       "note": "Desde República Dominicana · Español e inglés"
@@ -292,12 +368,12 @@
       "title": "Preguntas frecuentes.",
       "items": [
         {
-          "question": "¿Podemos empezar con un proyecto pequeño?",
-          "answer": "Sí. Podemos empezar con una sola tarea, como registrar consultas o programar recordatorios de seguimiento."
+          "question": "¿Por qué no usar una herramienta que ya existe?",
+          "answer": "A veces es lo mejor. Si una herramienta existente resuelve el problema, te lo digo y puedo ayudarte a configurarla. Solo desarrollo lo que falta."
         },
         {
           "question": "¿Desarrollas con inteligencia artificial?",
-          "answer": "Utilizo agentes de IA para apoyar el desarrollo y las pruebas. Solo incorporo IA al software final cuando cumple un propósito específico."
+          "answer": "Sí. Los agentes de IA me ayudan a escribir y probar el código. Yo planifico el trabajo, lo reviso y decido qué se entrega. Solo incluyo IA dentro de tu software cuando cumple un propósito específico."
         },
         {
           "question": "¿Qué recibo al finalizar?",
@@ -305,14 +381,14 @@
         },
         {
           "question": "¿Cuánto cuesta?",
-          "answer": "Acordamos por escrito un precio fijo para automatizar un proceso con hasta dos herramientas conectadas. El plazo de dos semanas empieza cuando me das los accesos necesarios. El precio no incluye suscripciones de terceros."
+          "answer": "Acordamos por escrito un precio fijo para automatizar un proceso con hasta dos herramientas conectadas. Las aplicaciones, los sitios web y los proyectos más grandes se cotizan aparte. El plazo de dos semanas empieza cuando me das los accesos necesarios. El precio no incluye suscripciones de terceros."
         }
       ]
     },
     "contact": {
       "label": "Hablemos",
-      "title": "¿Qué tarea te quita más tiempo?",
-      "intro": "En 15 minutos revisamos cómo la haces hoy y qué podrías automatizar primero.",
+      "title": "¿Qué está frenando tu negocio?",
+      "intro": "En 15 minutos revisamos el problema y cuánto te cuesta. Si no vale la pena desarrollarlo, te lo digo.",
       "note": "Solicita un horario por correo. Te responderé para confirmar.",
       "schedule": {
         "label": "Horarios de llamadas",

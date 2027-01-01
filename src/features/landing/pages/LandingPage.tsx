@@ -4,6 +4,7 @@ import { Brand } from '../../../ui/Brand';
 import { useBookingDialog } from '../components/BookingDialog';
 import { CallHours } from '../components/CallHours';
 import { ContactLink } from '../components/ContactLink';
+import { Development } from '../components/Development';
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
 
@@ -21,7 +22,7 @@ function Intro({ section }: { section: SectionCopy }) {
 
 export function LandingPage({ lang }: { lang: Locale }) {
   const text = copy[lang];
-  const { services, example, process, about, faq, contact } = text;
+  const { services, example, process, development, about, faq, contact } = text;
   const { booking, bookingDialog } = useBookingDialog(text, lang);
 
   return (
@@ -39,6 +40,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
                   <div className="label">{services.label}</div>
                   <h2>{services.title}</h2>
                   <p className="intro-p">{services.intro}</p>
+                  <p className="service-offer">{services.offer}</p>
                 </div>
                 <ul className="automation-examples">
                   {services.examples.map((item) => <li key={item}>{item}</li>)}
@@ -91,6 +93,8 @@ export function LandingPage({ lang }: { lang: Locale }) {
               </div>
             </div>
           </section>
+
+          <Development development={development} />
 
           <section className="section founder" id="about">
             <div className="wrap founder-layout">
