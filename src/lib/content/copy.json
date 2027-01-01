@@ -50,6 +50,8 @@
     },
     "services": {
       "label": "Services",
+      "triggers": ["New inquiry", "No reply yet", "Quote request"],
+      "results": ["Contact saved", "Reminder set", "Draft ready"],
       "title": "Start with one task.",
       "intro": "If it takes up hours every week or costs you customers, it’s a good place to start.",
       "other": "Other services",
@@ -72,6 +74,8 @@
     },
     "example": {
       "label": "Illustrative workflow",
+      "manual": "By hand",
+      "automatic": "Automated",
       "title": "From an inquiry to a follow-up.",
       "intro": "Imagine a customer emails you for a quote. The system checks their contact details, creates a task and sets a reminder to reply.",
       "diagramLabel": "Workflow concept",
@@ -79,17 +83,23 @@
         {
           "label": "Input",
           "title": "Quote request",
-          "description": "Incoming email"
+          "description": "Incoming email",
+          "manual": "Open the request",
+          "automatic": "Request received"
         },
         {
           "label": "Check",
           "title": "Contact details",
-          "description": "Name and email"
+          "description": "Name and email",
+          "manual": "Look up the contact",
+          "automatic": "Name and email verified"
         },
         {
           "label": "Follow-up",
           "title": "Task to reply",
-          "description": "With a reminder"
+          "description": "With a reminder",
+          "manual": "Set a reminder to reply",
+          "automatic": "Reminder scheduled"
         }
       ],
       "note": "Conceptual example — not a client case study or measured result."
@@ -161,6 +171,8 @@
     },
     "faq": {
       "label": "Before we start",
+      "showAll": "Show all answers",
+      "hideAll": "Hide all answers",
       "title": "Common questions.",
       "items": [
         {
@@ -183,6 +195,9 @@
     },
     "contact": {
       "label": "Let’s talk",
+      "prompt": "What should we discuss?",
+      "placeholder": "I spend hours following up on quotes…",
+      "included": "Your email draft will include this note.",
       "title": "What’s slowing your business down?",
       "intro": "In 15 minutes, we’ll go over the problem and what it costs you. If it isn’t worth building, I’ll tell you.",
       "note": "Request a time by email. I’ll reply to confirm.",
@@ -201,7 +216,7 @@
         ]
       }
     },
-    "backToTop": "Back to top ↑"
+    "backToTop": "Back to top"
   },
   "es": {
     "skip": "Ir a los servicios",
@@ -254,6 +269,8 @@
     },
     "services": {
       "label": "Servicios",
+      "triggers": ["Nueva consulta", "Sin respuesta", "Solicitud de cotización"],
+      "results": ["Contacto guardado", "Aviso programado", "Borrador listo"],
       "title": "Empieza con una tarea.",
       "intro": "Si te quita horas cada semana o te hace perder clientes, es un buen punto de partida.",
       "other": "Otros servicios",
@@ -276,6 +293,8 @@
     },
     "example": {
       "label": "Ejemplo ilustrativo",
+      "manual": "A mano",
+      "automatic": "Automático",
       "title": "De la consulta al seguimiento.",
       "intro": "Imagina que un cliente te pide una cotización por correo. El sistema revisa sus datos de contacto, crea una tarea y programa un recordatorio para responderle.",
       "diagramLabel": "Concepto de flujo de trabajo",
@@ -283,17 +302,23 @@
         {
           "label": "Entrada",
           "title": "Solicitud de cotización",
-          "description": "Correo recibido"
+          "description": "Correo recibido",
+          "manual": "Abrir la solicitud",
+          "automatic": "Solicitud recibida"
         },
         {
           "label": "Revisión",
           "title": "Datos de contacto",
-          "description": "Nombre y correo"
+          "description": "Nombre y correo",
+          "manual": "Buscar el contacto",
+          "automatic": "Nombre y correo verificados"
         },
         {
           "label": "Seguimiento",
           "title": "Enviar respuesta",
-          "description": "Con recordatorio"
+          "description": "Con recordatorio",
+          "manual": "Programar un aviso para responder",
+          "automatic": "Recordatorio programado"
         }
       ],
       "note": "Ejemplo conceptual; no representa un caso de cliente ni un resultado medido."
@@ -365,6 +390,8 @@
     },
     "faq": {
       "label": "Antes de empezar",
+      "showAll": "Mostrar respuestas",
+      "hideAll": "Ocultar respuestas",
       "title": "Preguntas frecuentes.",
       "items": [
         {
@@ -387,6 +414,9 @@
     },
     "contact": {
       "label": "Hablemos",
+      "prompt": "¿De qué hablamos?",
+      "placeholder": "Paso horas dando seguimiento a cotizaciones…",
+      "included": "Tu correo incluirá esta nota.",
       "title": "¿Qué está frenando tu negocio?",
       "intro": "En 15 minutos revisamos el problema y cuánto te cuesta. Si no vale la pena desarrollarlo, te lo digo.",
       "note": "Solicita un horario por correo. Te responderé para confirmar.",
@@ -405,6 +435,6 @@
         ]
       }
     },
-    "backToTop": "Volver arriba ↑"
+    "backToTop": "Volver arriba"
   }
 }
