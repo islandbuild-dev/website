@@ -134,13 +134,13 @@ test('two complete standalone static pages, localized SEO, mailto and route navi
     const subjects = [
       ...html.matchAll(/mailto:bryan@islandbuild.dev\?subject=([^&"]+)/g),
     ].map((m) => decodeURIComponent(m[1]));
-    assert.equal(subjects.length, 2);
+    assert.equal(subjects.length, liveBooking ? 3 : 2);
     assert.ok(
       subjects.every((s) =>
         s.includes(lang === 'es' ? 'Llamada' : '15-minute call'),
       ),
     );
-    assert.equal((html.match(/<details>/g) || []).length, 4);
+    assert.equal((html.match(/<details open="">/g) || []).length, 4);
     assert.equal((html.match(/<h1>/g) || []).length, 1);
     assert.ok(!/<template|\sstyle=|\son(?:click|load|error)=/i.test(html));
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
@@ -266,4 +266,22 @@ test('output has no server entrypoint or credentials; 404, sitemap, robots prese
     get('404.html'),
     /data-tsr-stream-part|rel="modulepreload"|<script type="module"/,
   );
+});
+
+test('both languages prerender the interactive sections and expanded native FAQ', () => {
+  for (const path of ['index.html', 'es/index.html']) {
+    const html = get(path);
+    const section = (id: string) => html.split(`id="${id}"`)[1].split('</section>')[0];
+    const services = section('services');
+    assert.equal(services.match(/aria-pressed=/g)?.length, 3);
+    assert.ok(services.includes('<figcaption>'));
+    assert.ok(!services.includes('<select'));
+    const example = section('examples');
+    assert.equal(example.match(/type="radio"/g)?.length, 2);
+    assert.equal(example.match(/class="manual"/g)?.length, 3);
+    assert.equal(example.match(/class="automatic"/g)?.length, 3);
+    assert.equal(section('process').match(/class="workflow-art"/g)?.length, 3);
+    assert.match(section('faq'), /aria-controls="answers"/);
+    assert.match(section('contact'), /<textarea\b/);
+  }
 });

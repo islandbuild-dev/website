@@ -37,6 +37,23 @@ const drawings = {
       </g>
     </>
   ),
+  testing: (
+    <>
+      <rect x="36" y="13" width="90" height="74" rx="6" className="sketch-front" />
+      <path d="M36 29h90M45 21h1m6 0h1m6 0h1" />
+      {[42, 58, 74].map((y) => (
+        <g transform={`translate(48 ${y})`} key={y}>
+          <path d="M18 0h34" className="sketch-back" />
+          <path className="sketch-tick sketch-color" pathLength="1" d="M0 0l4 4 6-8" strokeWidth="3" />
+        </g>
+      ))}
+      <g className="sketch-test">
+        <path d="M118 20h20m-16 0v23l-18 32q-4 9 6 9h36q10 0 6-9l-18-32V20Z" className="sketch-front" />
+        <path d="M116 62h24l9 16q1 3-3 3h-36q-4 0-3-3Z" className="sketch-badge" />
+        <path d="M122 74h1m7-6h1m6 8h1" stroke="var(--cta-text)" strokeWidth="3" />
+      </g>
+    </>
+  ),
   solution: (
     <>
       <path d="M45 27h17c24 0 7 23 32 23h22M45 73h17c24 0 7-23 32-23" />
