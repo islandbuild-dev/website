@@ -1,12 +1,14 @@
 {
   "en": {
     "route": "/",
-    "title": "Island Build — Custom software & automation",
-    "description": "Custom platforms, connected systems, and focused improvements. Work directly with Bryan Astacio, founder and lead engineer of Island Build."
+    "title": "Island Build — Business process automation",
+    "description": "Log every inquiry and follow up automatically. Island Build connects up to two tools in two weeks, from US$1,500 with a fixed price agreed in writing.",
+    "imageAlt": "Island Build — Automate one workflow in two weeks. Fixed price in writing."
   },
   "es": {
     "route": "/es/",
-    "title": "Island Build — Software a medida y automatización",
-    "description": "Plataformas a medida, sistemas conectados y mejoras puntuales. Trabaja directamente con Bryan Astacio, fundador e ingeniero principal de Island Build."
+    "title": "Island Build — Automatización de procesos",
+    "description": "Registra cada consulta y dale seguimiento automáticamente. Island Build conecta hasta dos herramientas en dos semanas, con precio fijo acordado por escrito.",
+    "imageAlt": "Island Build — Automatiza un proceso en dos semanas. Precio fijo por escrito."
   }
 }

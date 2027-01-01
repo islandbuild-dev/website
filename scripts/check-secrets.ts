@@ -19,7 +19,7 @@ let fileCount = 0;
 async function scan(dir: string) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name), rel = relative(root, path);
-    if (['.git', 'node_modules', 'coverage'].includes(entry.name)) continue;
+    if (['.git', 'node_modules', 'coverage', '.DS_Store'].includes(entry.name)) continue;
     if (/^\.env(?:\.|$)|\.(?:pem|key|p12|pfx|kdbx)$|^credentials.*\.json$|^secrets$/i.test(entry.name) && entry.name !== '.env.example') {
       findings.push(rel + ': sensitive filename');
     }
@@ -28,7 +28,11 @@ async function scan(dir: string) {
     if (rel === 'scripts/check-secrets.ts') continue; // pattern definitions, not app data
     fileCount++;
     const bytes = Buffer.from(await Bun.file(path).arrayBuffer());
-    if (bytes.includes(0)) { findings.push(rel + ': unexpected binary file'); continue; }
+    const shareImage = /^(public|dist\/client)\/share-(en|es)\.png$/.test(rel) &&
+      bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a';
+    const portrait = /^(public|dist\/client)\/bryan-astacio\.webp$/.test(rel) &&
+      bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP';
+    if (bytes.includes(0) && !shareImage && !portrait) { findings.push(rel + ': unexpected binary file'); continue; }
     const content = bytes.toString('utf8');
     for (const [label, regex] of patterns) if (regex.test(content)) findings.push(rel + ': ' + label);
   }

@@ -14,76 +14,98 @@
     "menu": "Menu",
     "talk": "Let’s talk ↗",
     "call": "Request a 15-minute call",
-    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%2015-minute%20call&body=Hi%20Bryan%2C%0A%0AI%27d%20like%20to%20discuss%20a%20project.%0A%0AProject%20or%20workflow%3A%0A%0ATwo%20suggested%20times%20%28including%20time%20zone%29%3A%0A%0A",
+    "booking": {
+      "title": "Book a 15-minute call",
+      "close": "Close booking",
+      "intro": "Tell me which task takes up the most time. We’ll look at how to automate it.",
+      "meeting": "15 minutes on Google Meet · English or Spanish",
+      "choose": "Choose a time",
+      "loading": "Finding available times…",
+      "unavailable": "Booking is temporarily unavailable. Try again or email Bryan.",
+      "empty": "No times are available over the next two weeks.",
+      "retry": "Check availability again",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "continue": "Continue",
+      "zone": "Time zone",
+      "details": "Your details",
+      "name": "Name",
+      "address": "Email address",
+      "verification": "Verification failed. Try again or email Bryan.",
+      "submitting": "Booking…",
+      "confirm": "Confirm booking",
+      "change": "Change time",
+      "complete": "Your call is booked",
+      "invite": "Look for a Google Calendar invitation in your inbox. The event includes the Google Meet details.",
+      "uncertain": "We couldn’t confirm your booking. Check your inbox for an invitation or email Bryan to check.",
+      "slotTaken": "That time is no longer available. Pick another time.",
+      "email": "Prefer email? Write to Bryan",
+      "call": "Book 15 minutes"
+    },
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%2015-minute%20call&body=Hi%20Bryan%2C%0A%0AI%E2%80%99d%20like%20to%20schedule%20a%2015-minute%20call.%0A%0ATask%20I%20want%20to%20automate%3A%0A%0ATwo%20times%20that%20work%20for%20me%20(including%20time%20zone)%3A%0A",
     "hero": {
-      "eyebrow": "Independent software studio",
-      "title": "Software built",
-      "accent": "around your business.",
-      "intro": "Custom platforms, connected systems, and focused improvements. Work directly with an engineer who scopes, builds, and tests the software with you.",
-      "explore": "Explore services",
-      "meta": "15 minutes with Bryan · English or Spanish"
+      "eyebrow": "Business process automation",
+      "title": "Stop wasting hours copying data and chasing clients.",
+      "intro": "I connect your inbox to your customer list so every inquiry gets logged and followed up. One workflow, up to two connected tools, in two weeks. From US$1,500, fixed in writing before we start.",
+      "meta": "Talk directly with Bryan Astacio · English or Spanish"
     },
     "services": {
       "label": "Services",
-      "title": "One engineering partner. Three ways to move forward.",
-      "intro": "Whether you need a first release, a smoother workflow, or a reliable fix, we start with the work that matters.",
+      "title": "Automate your customer follow-up.",
+      "intro": "Tell me which task takes up the most time.",
+      "other": "Other services",
       "items": [
         {
-          "name": "Build",
-          "title": "Start with a working platform.",
-          "description": "Customer portals, websites, web and mobile apps, and internal tools built around one complete task.",
-          "deliverable": "First deliverable: A focused first release"
+          "name": "Custom software",
+          "description": "I build customer portals, websites, web and mobile apps, and internal tools around a specific task."
         },
         {
-          "name": "Automate",
-          "title": "Make your tools work together.",
-          "description": "Connect systems, move data, and automate repetitive work. Add AI only where it helps solve a defined problem.",
-          "deliverable": "First deliverable: One connected workflow"
-        },
-        {
-          "name": "Fix & improve",
-          "title": "Get existing software back on track.",
-          "description": "From broken checkouts and failing integrations to maintenance and improvements, start with a defined problem.",
-          "deliverable": "First deliverable: A scoped, verified fix"
+          "name": "Fixes and improvements",
+          "description": "I diagnose and fix problems with payments, integrations and existing apps."
         }
+      ],
+      "examples": [
+        "Log every inquiry automatically",
+        "Get reminded before a lead goes cold",
+        "Draft quotes from a request"
       ]
     },
     "example": {
       "label": "Illustrative workflow",
-      "title": "From request to resolution.",
-      "intro": "Imagine a customer request arriving in an inbox. Instead of copying details between tools, a connected workflow can capture the information, check it, and route the next action.",
+      "title": "From an inquiry to a follow-up.",
+      "intro": "Imagine a customer emails you for a quote. The system checks their contact details, creates a task and sets a reminder to reply.",
       "diagramLabel": "Workflow concept",
       "nodes": [
         {
           "label": "Input",
-          "title": "Customer request",
-          "description": "Email or form"
+          "title": "Quote request",
+          "description": "Incoming email"
         },
         {
-          "label": "Transform",
-          "title": "Validate & route",
-          "description": "Rules and review"
+          "label": "Check",
+          "title": "Contact details",
+          "description": "Name and email"
         },
         {
-          "label": "Output",
-          "title": "Team task",
-          "description": "Clear next action"
+          "label": "Follow-up",
+          "title": "Task to reply",
+          "description": "With a reminder"
         }
       ],
       "note": "Conceptual example — not a client case study or measured result."
     },
     "process": {
       "label": "How we work",
-      "title": "Clear scope. Real software.",
-      "intro": "A defined outcome, a practical build, and a handoff you can understand.",
+      "title": "A fixed price, agreed up front.",
+      "intro": "You get the scope, timeline and price in writing before I start.",
       "steps": [
         {
-          "title": "Define the first outcome",
-          "description": "Pick a task, agree on what success looks like, and put the scope, timeline, and price in writing."
+          "title": "Choose a process",
+          "description": "Show me how you do it today. Together we decide which steps to automate and what still needs your approval."
         },
         {
           "title": "Build and test",
-          "description": "Bryan implements the work, using AI agents where useful for development and testing."
+          "description": "I connect your tools and test what happens when data is missing or a request comes in twice."
         },
         {
           "title": "Review and hand over",
@@ -93,8 +115,9 @@
     },
     "about": {
       "label": "About Island Build",
-      "title": "Work directly with the person building it.",
-      "intro": "I’m Bryan Astacio, founder and lead engineer at Island Build. I work with local and international businesses, startups, and agencies. From the first conversation through handoff, you work directly with me.",
+      "title": "10 years of software engineering experience.",
+      "intro": "I’m Bryan Astacio, founder of Island Build. You work directly with me. I map out your process with you, build the automation and show you how to use it.",
+      "portraitAlt": "Bryan Astacio, founder of Island Build",
       "role": "Founder & lead engineer",
       "note": "Based in the Dominican Republic · English and Spanish"
     },
@@ -104,7 +127,7 @@
       "items": [
         {
           "question": "Can we start with a small project?",
-          "answer": "Yes. Bring a problem and the outcome you want. We can define a paid fix, a workflow pilot, or a focused first release."
+          "answer": "Yes. We can start with one task, like recording new inquiries or scheduling follow-ups."
         },
         {
           "question": "Do you build with AI?",
@@ -116,15 +139,29 @@
         },
         {
           "question": "What does it cost?",
-          "answer": "It depends on the scope and systems involved. I’ll propose the work, timeline, and price before you commit."
+          "answer": "From US$1,500 for one workflow with up to two connected tools. We agree on a fixed price in writing before we start. The two weeks start when you provide the required access. Third-party subscriptions are not included."
         }
       ]
     },
     "contact": {
       "label": "Let’s talk",
-      "title": "What should we build first?",
-      "intro": "Bring one problem, idea, or workflow. Let’s use a short call to figure out the most useful next step.",
-      "note": "Opens an email draft to Bryan. Nothing is sent or booked automatically."
+      "title": "Which task takes up the most time?",
+      "intro": "In 15 minutes, we’ll look at how you do it now and what you could automate first.",
+      "note": "Request a time by email. I’ll reply to confirm.",
+      "schedule": {
+        "label": "Call hours",
+        "weekdays": "Mon–Fri",
+        "saturday": "Sat",
+        "eastern": "US Eastern",
+        "local": [
+          "6–9 pm",
+          "9 am–1 pm"
+        ],
+        "standard": [
+          "5–8 pm",
+          "8 am–noon"
+        ]
+      }
     },
     "backToTop": "Back to top ↑"
   },
@@ -143,76 +180,98 @@
     "menu": "Menú",
     "talk": "Hablemos ↗",
     "call": "Solicita una llamada de 15 minutos",
-    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%20Llamada%20de%2015%20minutos&body=Hola%20Bryan%2C%0A%0AMe%20gustar%C3%ADa%20conversar%20sobre%20un%20proyecto.%0A%0AProyecto%20o%20flujo%20de%20trabajo%3A%0A%0ADos%20horarios%20sugeridos%20%28incluye%20zona%20horaria%29%3A%0A%0A",
+    "booking": {
+      "title": "Reserva una llamada de 15 minutos",
+      "close": "Cerrar ventana de reserva",
+      "intro": "Cuéntame qué tarea te quita más tiempo. Veremos cómo automatizarla.",
+      "meeting": "15 minutos por Google Meet · Español o inglés",
+      "choose": "Elige un horario",
+      "loading": "Buscando horarios disponibles…",
+      "unavailable": "Las reservas no están disponibles por el momento. Inténtalo de nuevo o escríbele a Bryan.",
+      "empty": "No hay horarios disponibles en las próximas dos semanas.",
+      "retry": "Volver a consultar",
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente",
+      "continue": "Continuar",
+      "zone": "Zona horaria",
+      "details": "Tus datos",
+      "name": "Nombre",
+      "address": "Correo electrónico",
+      "verification": "No se pudo completar la verificación. Inténtalo de nuevo o escríbele a Bryan.",
+      "submitting": "Reservando…",
+      "confirm": "Confirmar reserva",
+      "change": "Cambiar horario",
+      "complete": "Tu llamada está reservada",
+      "invite": "Busca la invitación de Google Calendar en tu correo. El evento incluye los datos de Google Meet.",
+      "uncertain": "No pudimos confirmar tu reserva. Busca una invitación en tu correo o escríbele a Bryan para verificar.",
+      "slotTaken": "Ese horario ya no está disponible. Elige otro.",
+      "email": "¿Prefieres el correo? Escríbele a Bryan",
+      "call": "Reserva 15 minutos"
+    },
+    "emailDraft": "mailto:bryan@islandbuild.dev?subject=Island%20Build%20%E2%80%94%20Llamada%20de%2015%20minutos&body=Hola%20Bryan%2C%0A%0AQuisiera%20coordinar%20una%20llamada%20de%2015%20minutos.%0A%0ATarea%20que%20quiero%20automatizar%3A%0A%0ADos%20horarios%20que%20me%20funcionan%20(con%20zona%20horaria)%3A%0A",
     "hero": {
-      "eyebrow": "Estudio de software independiente",
-      "title": "Software diseñado",
-      "accent": "para tu negocio.",
-      "intro": "Plataformas a medida, sistemas conectados y mejoras puntuales. Trabaja directamente con el ingeniero que define el alcance, desarrolla y prueba el software contigo.",
-      "explore": "Explorar servicios",
-      "meta": "15 minutos con Bryan · Español o inglés"
+      "eyebrow": "Automatización de procesos",
+      "title": "Deja de perder horas copiando datos y persiguiendo clientes.",
+      "intro": "Conecto tu correo con tu lista de clientes para que cada solicitud quede registrada y con seguimiento. Un proceso, hasta dos herramientas conectadas, en dos semanas. Acordamos un precio fijo por escrito antes de empezar.",
+      "meta": "Habla con Bryan Astacio · Español o inglés"
     },
     "services": {
       "label": "Servicios",
-      "title": "Un aliado tecnológico. Tres formas de avanzar.",
-      "intro": "Ya sea que necesites una primera versión, un flujo de trabajo más eficiente o resolver un problema, empezamos por lo que realmente importa.",
+      "title": "Automatiza el seguimiento de tus clientes.",
+      "intro": "Tú me dices qué tarea te quita más tiempo.",
+      "other": "Otros servicios",
       "items": [
         {
-          "name": "Desarrollo",
-          "title": "Empieza con una plataforma que funcione.",
-          "description": "Portales para clientes, sitios web, aplicaciones web y móviles, y herramientas internas diseñadas para resolver una tarea completa.",
-          "deliverable": "Primera entrega: Una primera versión bien definida"
-        },
-        {
-          "name": "Automatización",
-          "title": "Conecta tus herramientas.",
-          "description": "Integramos sistemas, movemos datos y automatizamos tareas repetitivas. Incorporamos IA solo cuando ayuda a resolver un problema concreto.",
-          "deliverable": "Primera entrega: Un flujo de trabajo conectado"
+          "name": "Desarrollo a medida",
+          "description": "Desarrollo portales para clientes, sitios web, aplicaciones web y móviles y herramientas internas para resolver una tarea concreta."
         },
         {
           "name": "Correcciones y mejoras",
-          "title": "Recupera el buen funcionamiento de tu software.",
-          "description": "Desde procesos de pago que fallan e integraciones rotas hasta mantenimiento y mejoras, comenzamos con un problema definido.",
-          "deliverable": "Primera entrega: Una corrección con alcance y pruebas"
+          "description": "Diagnostico y corrijo fallos en pagos, integraciones y aplicaciones existentes."
         }
+      ],
+      "examples": [
+        "Registra cada consulta automáticamente",
+        "Recibe un aviso antes de que un cliente potencial pierda el interés",
+        "Prepara borradores de cotizaciones a partir de una solicitud"
       ]
     },
     "example": {
       "label": "Ejemplo ilustrativo",
-      "title": "De la solicitud a la solución.",
-      "intro": "Imagina que recibes una solicitud de un cliente por correo. En vez de copiar la información entre herramientas, un flujo conectado puede capturar los datos, validarlos y dirigirlos al siguiente paso.",
+      "title": "De la consulta al seguimiento.",
+      "intro": "Imagina que un cliente te pide una cotización por correo. El sistema revisa sus datos de contacto, crea una tarea y programa un recordatorio para responderle.",
       "diagramLabel": "Concepto de flujo de trabajo",
       "nodes": [
         {
           "label": "Entrada",
-          "title": "Solicitud del cliente",
-          "description": "Correo o formulario"
+          "title": "Solicitud de cotización",
+          "description": "Correo recibido"
         },
         {
-          "label": "Procesamiento",
-          "title": "Validar y dirigir",
-          "description": "Reglas y revisión"
+          "label": "Revisión",
+          "title": "Datos de contacto",
+          "description": "Nombre y correo"
         },
         {
-          "label": "Resultado",
-          "title": "Tarea para el equipo",
-          "description": "Próxima acción clara"
+          "label": "Seguimiento",
+          "title": "Enviar respuesta",
+          "description": "Con recordatorio"
         }
       ],
       "note": "Ejemplo conceptual; no representa un caso de cliente ni un resultado medido."
     },
     "process": {
       "label": "Cómo trabajamos",
-      "title": "Alcance claro. Software real.",
-      "intro": "Un resultado definido, una implementación práctica y una entrega que puedes entender.",
+      "title": "Precio fijo desde el inicio.",
+      "intro": "Antes de empezar, recibes por escrito el alcance, el plazo y el precio.",
       "steps": [
         {
-          "title": "Definimos el primer resultado",
-          "description": "Elegimos una tarea, acordamos cómo verificar el éxito y dejamos por escrito el alcance, el plazo y el costo."
+          "title": "Elegimos un proceso",
+          "description": "Me enseñas cómo lo haces hoy. Decidimos qué pasos automatizar y cuáles necesitan tu aprobación."
         },
         {
           "title": "Desarrollo y pruebas",
-          "description": "Bryan implementa el trabajo y utiliza agentes de IA cuando son útiles para el desarrollo y las pruebas."
+          "description": "Conecto tus herramientas y pruebo qué pasa si faltan datos o llega una solicitud duplicada."
         },
         {
           "title": "Revisión y entrega",
@@ -222,8 +281,9 @@
     },
     "about": {
       "label": "Sobre Island Build",
-      "title": "Trabaja directamente con quien desarrolla tu software.",
-      "intro": "Soy Bryan Astacio, fundador e ingeniero principal de Island Build. Trabajo con empresas locales e internacionales, startups y agencias. Desde la primera conversación hasta la entrega, trabajas directamente conmigo.",
+      "title": "10 años de experiencia desarrollando software.",
+      "intro": "Soy Bryan Astacio, fundador de Island Build. Trabajas directamente conmigo. Revisamos juntos tu proceso, desarrollo la automatización y te enseño a usarla.",
+      "portraitAlt": "Bryan Astacio, fundador de Island Build",
       "role": "Fundador e ingeniero principal",
       "note": "Desde República Dominicana · Español e inglés"
     },
@@ -233,7 +293,7 @@
       "items": [
         {
           "question": "¿Podemos empezar con un proyecto pequeño?",
-          "answer": "Sí. Cuéntame qué problema tienes y qué resultado buscas. Podemos definir una corrección pagada, un piloto de automatización o una primera versión con alcance definido."
+          "answer": "Sí. Podemos empezar con una sola tarea, como registrar consultas o programar recordatorios de seguimiento."
         },
         {
           "question": "¿Desarrollas con inteligencia artificial?",
@@ -245,15 +305,29 @@
         },
         {
           "question": "¿Cuánto cuesta?",
-          "answer": "Depende del alcance y de los sistemas involucrados. Te presentaré una propuesta con el trabajo, el plazo y el precio antes de que te comprometas."
+          "answer": "Acordamos por escrito un precio fijo para automatizar un proceso con hasta dos herramientas conectadas. El plazo de dos semanas empieza cuando me das los accesos necesarios. El precio no incluye suscripciones de terceros."
         }
       ]
     },
     "contact": {
       "label": "Hablemos",
-      "title": "¿Qué construimos primero?",
-      "intro": "Trae un problema, una idea o un flujo de trabajo. Aprovechemos una llamada breve para identificar el próximo paso más útil.",
-      "note": "Abre un borrador de correo para Bryan. No se envía ni se reserva nada automáticamente."
+      "title": "¿Qué tarea te quita más tiempo?",
+      "intro": "En 15 minutos revisamos cómo la haces hoy y qué podrías automatizar primero.",
+      "note": "Solicita un horario por correo. Te responderé para confirmar.",
+      "schedule": {
+        "label": "Horarios de llamadas",
+        "weekdays": "Lun–vie",
+        "saturday": "Sáb",
+        "eastern": "Este de EE. UU.",
+        "local": [
+          "6–9 p. m.",
+          "9 a. m.–1 p. m."
+        ],
+        "standard": [
+          "5–8 p. m.",
+          "8 a. m.–12 p. m."
+        ]
+      }
     },
     "backToTop": "Volver arriba ↑"
   }
